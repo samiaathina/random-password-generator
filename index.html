@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passsword! 🔐 Password Generator</title>
+    <link rel ="stylesheet" href="style.css" />
+</head>
+<body>
+    
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+ 
+  <header class="topbar">
+    <h1>🔐 Passsword!</h1>
+    <button id="infoBtn" class="icon-btn" aria-label="How to use">ℹ️ How it works</button>
+  </header>
+ 
+  <main class="app">
+    <section class="card">
+ 
+      <div class="output-row">
+        <div class="ticket" id="ticket">
+          <span id="passwordText">Click Generate!</span>
+        </div>
+        <button id="copyBtn" class="copy-btn" aria-label="Copy password">📋</button>
+      </div>
+      <p class="toast" id="toast">Copied to clipboard!</p>
+ 
+      <div class="strength-block">
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <span id="strengthLabel">— Set your options below</span>
+      </div>
+ 
+      <div class="slider-row">
+        <label for="lengthSlider">Length: <span id="lengthValue">14</span></label>
+        <input type="range" id="lengthSlider" min="4" max="32" value="14" />
+      </div>
+ 
+      <div class="options-grid">
+        <label class="toggle-pill">
+          <input type="checkbox" id="optUpper" checked />
+          <span>A-Z</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="optLower" checked />
+          <span>a-z</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="optNumbers" checked />
+          <span>0-9</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="optSymbols" />
+          <span>!@#</span>
+        </label>
+      </div>
+ 
+      <button id="generateBtn" class="generate-btn">🎲 Generate Password</button>
+      <p class="error" id="errorMsg" hidden>Pick at least one character type!</p>
+    </section>
+  </main>
+ 
+  <section class="overlay" id="infoPanel" hidden>
+    <div class="overlay-box">
+      <h2>About Passsword!</h2>
+      <p>Passsword! builds random passwords right in your browser — nothing is sent anywhere, it's all plain JavaScript.</p>
+      <ul>
+        <li>Drag the <strong>Length</strong> slider to choose how many characters (4–32).</li>
+        <li>Toggle which character types to include: uppercase, lowercase, numbers, and symbols.</li>
+        <li>Hit <strong>🎲 Generate</strong> to create a password. It's guaranteed to include at least one of every type you've selected.</li>
+        <li>Click <strong>📋</strong> to copy it straight to your clipboard.</li>
+        <li>The bar underneath shows a rough strength estimate based on length and variety — it's a helpful guide, not a guarantee.</li>
+      </ul>
+      <button id="closeInfoBtn">Got it</button>
+    </div>
+  </section>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
